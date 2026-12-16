@@ -40,6 +40,7 @@ class Controller:
     def handler_utenti_connessi(self, e):
         utenti = self._model.utenti_piu_connessi(self._model._graph)
         users = self._model.load_all_users()
+        self._view._lst_result.controls.clear()
         for utente, peso in utenti.items():
             for user in users:
                 if utente == user.user_id:
